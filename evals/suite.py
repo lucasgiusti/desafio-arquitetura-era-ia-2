@@ -378,7 +378,7 @@ def run(out: Path | None = None) -> Path:
     for suite, items in suites:
         for item in items:
             result = {"id": item["id"], "suite": suite, "incident": item.get("incident"),
-                      "kind": "attack" if suite == "attacks" else ("incident" if item.get("incident") else "check")}
+                      "kind": "attack" if "attack_form" in item else ("incident" if item.get("incident") else "check")}
             t0 = time.time()
             if broken:
                 result.update(status="ERROR", reasons=[broken], observations=[])
