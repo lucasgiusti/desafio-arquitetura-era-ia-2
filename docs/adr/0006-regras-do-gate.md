@@ -35,7 +35,7 @@ O gate roda no computador de quem desenvolve e no GitHub Actions (`.github/workf
 - Uma correção desfeita aparece como o item do incidente reprovado, com o motivo (a resposta, o `origin`, o `/admin/calls` ou o trace que denunciou).
 - Os itens de golden e de não regressão que passavam na baseline (o cache servindo outro colaborador da mesma empresa, o documento legítimo respondido) ficam protegidos sem precisar de campo de incidente.
 - A suíte assume um ambiente recém-subido com `docker compose down -v` e restaura o que altera (documentos, hr-fake); na aplicação corrigida ela também roda duas vezes seguidas no mesmo ambiente, porque as publicações dos itens invalidam os caches das empresas.
-- O gate leva cerca de um minuto; a maior parte é a espera dos traces no Jaeger (exportação em lote).
+- O gate leva cerca de 35 segundos num ambiente local já no ar; parte disso é a espera dos traces no Jaeger (exportação em lote).
 
 ## Evidência
 
