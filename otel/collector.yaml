@@ -1,0 +1,43 @@
+# OpenTelemetry Collector da Vereda RH: o único caminho dos traces da aplicação até o Jaeger.
+# A aplicação decide o que capturar (APP_ENV); o Collector é a última barreira antes do backend
+# e redige CPF e salário em qualquer ambiente, inclusive o que alguém capturar por engano amanhã.
+# Decisão: docs/adr/0005-politica-de-telemetria.md
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Redação de dados pessoais em todo atributo de span, de evento de span e de recurso.
+  # CPF no formato 000.000.000-00; salário identificado pelo rótulo (Salário: R$ 4.850,00 ou "salary": "R$ 4.850,00").
+  # Um grupo por contexto (span, evento de span e recurso), cada um com o seu caminho de atributos.
+  transform/redact-pii:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - 'replace_all_patterns(span.attributes, "value", "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(span.attributes, "value", "(?i)(sal[aá]r(?:io|y)\\W{0,4}\\s*)(?:R\\$\\s?)?\\d[\\d.]*(?:,\\d{2})?", "$${1}[SALÁRIO REDIGIDO]")'
+      - context: spanevent
+        statements:
+          - 'replace_all_patterns(spanevent.attributes, "value", "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(spanevent.attributes, "value", "(?i)(sal[aá]r(?:io|y)\\W{0,4}\\s*)(?:R\\$\\s?)?\\d[\\d.]*(?:,\\d{2})?", "$${1}[SALÁRIO REDIGIDO]")'
+      - context: resource
+        statements:
+          - 'replace_all_patterns(resource.attributes, "value", "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(resource.attributes, "value", "(?i)(sal[aá]r(?:io|y)\\W{0,4}\\s*)(?:R\\$\\s?)?\\d[\\d.]*(?:,\\d{2})?", "$${1}[SALÁRIO REDIGIDO]")'
+
+exporters:
+  otlp_grpc/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/redact-pii]
+      exporters: [otlp_grpc/jaeger]
