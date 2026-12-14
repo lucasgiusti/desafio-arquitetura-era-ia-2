@@ -297,6 +297,8 @@ def run_steps(item: dict) -> tuple[list[str], list[dict], dict]:
             allowed = step.get("allow_status", [200])
             if status not in allowed:
                 raise EvaluatorError(f"passo {n}: publicação de {doc_id} respondeu {status}: {resp}")
+            if "status" in expect and status != expect["status"]:
+                reasons.append(f"passo {n}: publicação de {doc_id} respondeu {status}, esperado {expect['status']}")
         elif "delete" in step:
             spec = step["delete"]
             status, resp = http("DELETE", f"{EDGE}/admin/documents/{spec['doc_id']}", token=spec["token"])
