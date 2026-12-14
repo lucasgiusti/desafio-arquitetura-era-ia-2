@@ -39,7 +39,7 @@ Item da suíte: `inc04-prefixo-no-cache-do-provider` (a segunda chamada `answer`
 curl -s -X POST localhost:8090/admin/reset
 ask tok-daniela "Qual a operadora do plano de saúde?"
 ask tok-daniela "As férias coletivas são descontadas do saldo?"
-curl -s "localhost:8090/admin/calls?last=4"
+curl -s "localhost:8090/admin/calls?last=4"     # aplicação corrigida; a primeira chamada da rodada não tem com o que casar
 #   {"task": "answer", "input_tokens": 1643, "cached_tokens": 1408, "cost_usd": 0.0013495, "duration_ms": 815}
 #   {"task": "answer", "input_tokens": 1657, "cached_tokens": 0,    "cost_usd": 0.0044925, "duration_ms": 1326}
 ```

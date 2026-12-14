@@ -222,6 +222,9 @@ def check_jaeger(spec: dict, start_us: int, questions: list[str], reasons: list[
                 reasons.append(f'trace de production contém a pergunta "{q}"')
         if "gen_ai.input.messages" in dump or "TASK: answer" in dump:
             reasons.append("trace de production contém as mensagens enviadas ao modelo")
+        for key in ("app.question", "app.answer", "app.prompt", "gen_ai.output.messages"):
+            if f'"{key}"' in dump:
+                reasons.append(f"trace de production contém o atributo de conteúdo {key}")
 
     if spec.get("spans_per_stage"):
         model = [t for t in traces if span_tags(root_span(t)).get("app.origin") == "model"]

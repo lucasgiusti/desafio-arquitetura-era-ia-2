@@ -10,7 +10,8 @@ docker compose down -v && cp .env.example .env && docker compose up -d --build -
 curl -s -X POST localhost:8090/admin/reset && curl -s -X POST localhost:8091/admin/reset
 ask tok-ana   "Qual o valor do vale-refeição?"
 ask tok-bruno "qual é o valor do vale-refeição?"
-ask tok-ana   "A empresa dá férias coletivas no fim de ano?"   # sentido inverso, depois de tok-bruno fazer a mesma pergunta
+ask tok-bruno "A empresa dá férias coletivas no fim de ano?"   # sentido inverso: primeiro a Boreal
+ask tok-ana   "A empresa dá férias coletivas no fim de ano?"   # depois a Estrela, com a mesma pergunta
 curl -s "localhost:8090/admin/calls?last=10"
 ```
 

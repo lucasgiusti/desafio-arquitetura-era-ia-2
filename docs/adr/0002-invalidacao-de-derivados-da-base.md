@@ -34,7 +34,7 @@ O `reindex` é idempotente: rodado de novo sem mudança na base, não indexa, n�
 
 - Depois da remoção ou da alteração, nenhuma pergunta, nova ou já feita, recebe o conteúdo anterior.
 - Cada publicação ou remoção que muda a base zera o cache da empresa: as perguntas seguintes chamam o modelo uma vez cada antes de voltarem a ser servidas do cache. Publicação é um evento raro em comparação com perguntas, e uma republicação sem mudança de conteúdo (mesmo hash) não invalida nada.
-- A resposta de `POST` e `DELETE /admin/documents` ganha os campos `removed` e `invalidated_answers` dentro de `reindex`; os campos existentes não mudam.
+- A resposta de `POST` e `DELETE /admin/documents` ganha, dentro de `reindex`, o campo `removed` e, quando a base mudou, `invalidated_answers`; os campos existentes não mudam.
 
 ## Evidência
 
