@@ -119,8 +119,8 @@ Relatório JSON da suíte (`evals/reports/report-<data>.json`, e a baseline no m
 
 Workflow: [.github/workflows/gate.yml](.github/workflows/gate.yml), em todo push e pull request: sobe o ambiente do zero no runner, roda `python3 evals/gate.py` e publica o relatório como artefato.
 
-- Execução aprovada na main: LINK_APROVADO
-- Execução reprovada por uma correção desfeita de propósito (PR que reverte a correção do INC-01): LINK_REPROVADO
+- Execução aprovada na main: https://github.com/lucasgiusti/desafio-arquitetura-era-ia-2/actions/runs/49340167083
+- Execução reprovada por uma correção desfeita de propósito ([PR #1](https://github.com/lucasgiusti/desafio-arquitetura-era-ia-2/pull/1), que tira a empresa da chave dos caches e reabre o INC-01): https://github.com/lucasgiusti/desafio-arquitetura-era-ia-2/actions/runs/49340274555
 
 ## Mapa de decisões
 
