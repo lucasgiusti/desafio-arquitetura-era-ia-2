@@ -44,5 +44,5 @@ O cache de prompt do provider é por match de prefixo (provider-fake/README.md):
 
 ## Correção
 
-- ADR: a completar
+- ADR: [0003. Montar o prompt com o conteúdo fixo primeiro e o variável por último](../adr/0003-prefixo-estavel-no-prompt.md)
 - Itens da suíte: `inc04-prefixo-no-cache-do-provider`

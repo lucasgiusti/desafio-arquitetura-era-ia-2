@@ -47,5 +47,5 @@ A resposta depende de `employee_id` e do estado atual do hr-fake, e nenhum dos d
 
 ## Correção
 
-- ADR: a completar
+- ADR: [0001. Separar o cache de respostas por empresa e não cachear respostas pessoais](../adr/0001-chave-e-politica-do-cache-de-respostas.md)
 - Itens da suíte: `inc02-saldo-de-cada-um`, `inc02-saldo-atualizado-no-hr`

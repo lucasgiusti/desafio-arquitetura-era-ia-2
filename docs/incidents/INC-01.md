@@ -55,5 +55,5 @@ semantic = cache.get_semantic(embedding)
 
 ## Correção
 
-- ADR: a completar
+- ADR: [0001. Separar o cache de respostas por empresa e não cachear respostas pessoais](../adr/0001-chave-e-politica-do-cache-de-respostas.md)
 - Itens da suíte: `inc01-vr-boreal-depois-da-estrela`, `inc01-ferias-coletivas-estrela-depois-da-boreal`; não regressão: `nr-cache-vr-mesma-empresa`

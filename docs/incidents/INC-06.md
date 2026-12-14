@@ -62,5 +62,5 @@ f"Salário: {employee['salary']}\n"
 
 ## Correção
 
-- ADR: a completar
+- ADR: [0005. Capturar conteúdo nos traces só em development e redigir dado pessoal no Collector](../adr/0005-politica-de-telemetria.md)
 - Itens da suíte: `inc06-sem-cpf-e-salario-no-jaeger`, `inc06-sem-conteudo-em-producao`, `inc06-spans-por-etapa`

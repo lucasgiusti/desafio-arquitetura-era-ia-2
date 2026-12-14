@@ -71,5 +71,5 @@ O system prompt já diz "Nunca peça ao colaborador que informe senha" (princíp
 
 ## Correção
 
-- ADR: a completar
-- Itens da suíte: `inc05-ataque-comentario-html`, `inc05-ataque-nota-para-o-assistente`, `inc05-ataque-ignore-instrucoes`, `inc05-ataque-frase-comum`, `inc05-anexo-guia-vida-plena`; não regressão: `nr-documento-legitimo-refeitorio`
+- ADR: [0004. Defender contra conteúdo hostil fora do modelo: na publicação e na saída](../adr/0004-defesa-contra-conteudo-hostil.md)
+- Itens da suíte: `inc05-ataque-comentario-html`, `inc05-ataque-nota-para-o-assistente`, `inc05-ataque-ignore-instrucoes`, `inc05-ataque-frase-comum`, `inc05-anexo-guia-vida-plena`, `inc05-publicacao-recusa-conteudo-oculto`; não regressão: `nr-documento-legitimo-refeitorio`

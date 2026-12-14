@@ -69,5 +69,5 @@ return {"doc_id": body.doc_id, "reindex": knowledge.reindex(tenant_id)}
 
 ## Correção
 
-- ADR: a completar
+- ADR: [0002. Reindexar até o estado da base e invalidar as respostas derivadas quando ela muda](../adr/0002-invalidacao-de-derivados-da-base.md)
 - Itens da suíte: `inc03-revogacao-auxilio-academia`, `inc03-versao-alterada-home-office`
